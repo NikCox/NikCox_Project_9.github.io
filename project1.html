@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 1: Basic Turtle Graphics | Nikolas Cox</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Project 1: Basic Turtle Graphics</h1>
+        <p>Nikolas Cox | CS 110</p>
+        <p><a href="index.html">Back to About Me</a></p>
+        <hr>
+    </header>
+    <section>
+        <h2>Project Overview</h2>
+        <p>I created a simple house scene using variables, Boolean values, conditional statements, loops, and basic geometric shapes.</p>
+        <h3>Turtle Graphics Output</h3>
+        <img class="project-output" src="project1.png" alt="Turtle graphics output for Project 1: Basic Turtle Graphics">
+    </section>
+    <section>
+        <h2>Python Code</h2>
+        <pre><code>
+# A house with a roof and a door under a yellow sun on a light blue sky.
+
+from turtle import *
+# importing everything from the turtle package
+
+# Variables for settings
+background_color = &quot;lightblue&quot;
+# the color of the sky
+ground_color = &quot;saddlebrown&quot;
+# the color of the ground
+sun_size = 50
+# the radius of the sun in pixels/units
+house_width = 200
+# the width of the house (the roof uses this too)
+house_height = 150
+# the height of the house
+door_width = 40
+# the width of the door
+door_height = 80
+# the height of the door
+drawing_speed = 0
+# 0 is the fastest drawing speed
+
+# Variables to choose what to draw
+draw_ground = True
+# True means the ground gets drawn
+draw_sun = True
+# True means the sun gets drawn
+draw_house = True
+# True means the house gets drawn
+draw_roof = True
+# True means the roof gets drawn
+draw_door = True
+# True means the door gets drawn
+
+# Set up the screen
+setup(800, 600)
+# make the window 800 wide and 600 tall
+bgcolor(background_color)
+# set the background to the sky color
+speed(drawing_speed)
+# set how fast the turtle draws
+hideturtle()
+# hide the turtle arrow
+
+# Shape 1: Brown ground
+if draw_ground:
+# only draw the ground if draw_ground is True
+    penup()
+    # lift the pen so moving does not draw a line
+    goto(-400, -300)
+    # go to the bottom left corner of the window
+    pendown()
+    # put the pen down so the turtle draws again
+    color(ground_color)
+    # set the color to brown
+    begin_fill()
+    # start remembering the shape to fill
+    for i in range(2):
+    # repeat 2 times (a rectangle has 2 pairs of sides)
+        forward(800)
+        # move forward 800 pixels/units for the long side
+        left(90)
+        # turning left 90 degrees
+        forward(60)
+        # move forward 60 pixels/units for the short side
+        left(90)
+        # turning left 90 degrees
+    end_fill()
+    # fill in the rectangle
+
+# Shape 2: Yellow sun
+if draw_sun:
+# only draw the sun if draw_sun is True
+    penup()
+    # lift the pen
+    goto(250, 100)
+    # go to the bottom of where the sun will be
+    pendown()
+    # put the pen down
+    color(&quot;yellow&quot;)
+    # set the color to yellow
+    begin_fill()
+    # start remembering the shape to fill
+    circle(sun_size)
+    # draw a circle for the sun
+    end_fill()
+    # fill in the circle
+
+# Shape 3: Green house
+if draw_house:
+# only draw the house if draw_house is True
+    penup()
+    # lift the pen
+    goto(-100, -240)
+    # go to the bottom left corner of the house (on top of the ground)
+    pendown()
+    # put the pen down
+    color(&quot;green&quot;)
+    # set the color to green
+    begin_fill()
+    # start remembering the shape to fill
+    for i in range(2):
+    # repeat 2 times (a rectangle has 2 pairs of sides)
+        forward(house_width)
+        # move forward to draw the bottom and top of the house
+        left(90)
+        # turning left 90 degrees
+        forward(house_height)
+        # move forward to draw a side of the house
+        left(90)
+        # turning left 90 degrees
+    end_fill()
+    # fill in the house
+
+# Shape 4: Red triangle roof
+if draw_roof:
+# only draw the roof if draw_roof is True
+    penup()
+    # lift the pen
+    goto(-100, -90)
+    # go to the top left corner of the house
+    pendown()
+    # put the pen down
+    color(&quot;red&quot;)
+    # set the color to red
+    begin_fill()
+    # start remembering the shape to fill
+    for i in range(3):
+    # repeat 3 times (a triangle has 3 sides)
+        forward(house_width)
+        # move forward to draw one side of the roof
+        left(120)
+        # turning left 120 degrees (outside angle)
+    end_fill()
+    # fill in the triangle
+
+# Shape 5: Orange door
+if draw_door:
+# only draw the door if draw_door is True
+    penup()
+    # lift the pen
+    goto(-20, -240)
+    # go to the bottom left corner of the door (in the middle of the house)
+    pendown()
+    # put the pen down
+    color(&quot;orange&quot;)
+    # set the color to orange
+    begin_fill()
+    # start remembering the shape to fill
+    for i in range(2):
+    # repeat 2 times (a rectangle has 2 pairs of sides)
+        forward(door_width)
+        # move forward to draw the bottom and top of the door
+        left(90)
+        # turning left 90 degrees
+        forward(door_height)
+        # move forward to draw a side of the door
+        left(90)
+        # turning left 90 degrees
+    end_fill()
+    # fill in the door
+
+# so that the window won&#x27;t go away
+done()
+</code></pre>
+    </section>
+    <footer>
+        <p><a href="index.html">Back to About Me</a></p>
+        <p>&copy; 2026 Nikolas Cox</p>
+    </footer>
+</body>
+</html>

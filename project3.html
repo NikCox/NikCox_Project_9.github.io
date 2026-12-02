@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 3: Scale and Perspective | Nikolas Cox</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Project 3: Scale and Perspective</h1>
+        <p>Nikolas Cox | CS 110</p>
+        <p><a href="index.html">Back to About Me</a></p>
+        <hr>
+    </header>
+    <section>
+        <h2>Project Overview</h2>
+        <p>I added scaling and positioning to reusable house and tree functions to create foreground and background elements and a sense of depth.</p>
+        <h3>Turtle Graphics Output</h3>
+        <img class="project-output" src="project3.png" alt="Turtle graphics output for Project 3: Scale and Perspective">
+    </section>
+    <section>
+        <h2>Python Code</h2>
+        <pre><code>&#x27;&#x27;&#x27;
+Nikolas Cox
+Houses and trees in foreground and backgroundon a sunny day
+
+&#x27;&#x27;&#x27;
+
+
+# loads the Turtle graphics module, which is a built-in library in Python
+import turtle
+import math
+
+def setup_turtle():
+    &quot;&quot;&quot;Initialize turtle with standard settings&quot;&quot;&quot;
+    t = turtle.Turtle()
+    t.speed(0)  # Fastest speed
+    screen = turtle.Screen()
+    screen.title(&quot;Turtle Graphics Assignment&quot;)
+    return t, screen
+
+
+def draw_rectangle(t, width, height, fill_color=None):
+    &quot;&quot;&quot;Draw a rectangle with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(2):
+        t.forward(width)
+        t.right(90)
+        t.forward(height)
+        t.right(90)
+    if fill_color:
+        t.end_fill()
+
+def draw_square(t, size, fill_color=None):
+    &quot;&quot;&quot;Draw a square with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(4):
+        t.forward(size)
+        t.right(90)
+    if fill_color:
+        t.end_fill()
+
+
+def draw_triangle(t, size, fill_color=None):
+    &quot;&quot;&quot;Draw an equilateral triangle with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    for _ in range(3):
+        t.forward(size)
+        t.left(120)
+    if fill_color:
+        t.end_fill()
+
+
+def draw_circle(t, radius, fill_color=None):
+    &quot;&quot;&quot;Draw a circle with optional fill&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    t.circle(radius)
+    if fill_color:
+        t.end_fill()
+
+
+def draw_polygon(t, sides, size, fill_color=None):
+    &quot;&quot;&quot;Draw a regular polygon with given number of sides&quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+    angle = 360 / sides
+    for _ in range(sides):
+        t.forward(size)
+        t.right(angle)
+    if fill_color:
+        t.end_fill()
+
+def draw_curve(t, length, curve_factor, segments=10, fill_color=None):
+    &quot;&quot;&quot;
+    Draw a curved line using small line segments
+    
+    Parameters:
+    - t: turtle object
+    - length: total length of the curve
+    - curve_factor: positive for upward curve, negative for downward curve
+    - segments: number of segments (higher = smoother curve)
+    - fill_color: optional color to fill if creating a closed shape
+    &quot;&quot;&quot;
+    if fill_color:
+        t.fillcolor(fill_color)
+        t.begin_fill()
+        
+    segment_length = length / segments
+    # Save the original heading
+    original_heading = t.heading()
+    
+    for i in range(segments):
+        # Calculate the angle for this segment
+        angle = curve_factor * math.sin(math.pi * i / segments)
+        t.right(angle)
+        t.forward(segment_length)
+        t.left(angle)  # Reset the angle for the next segment
+    
+    # Reset to original heading
+    t.setheading(original_heading)
+    
+    if fill_color:
+        t.end_fill()
+        
+def jump_to(t, x, y):
+    &quot;&quot;&quot;Move turtle without drawing&quot;&quot;&quot;
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+
+def draw_tree(t, x, y=0, size=50, scale=1.0):
+    trunk_width = 20 * scale
+    jump_to(t, x, y)
+    draw_circle(t, size * scale, &quot;green&quot;)
+    draw_rectangle(t, trunk_width, 100 * scale, &quot;sienna&quot;)
+
+
+def draw_house(t, x, y, house_color=&quot;Blue&quot;, scale=1.0):
+    &quot;&quot;&quot;Draw the house body, windows, door, and roof.&quot;&quot;&quot;
+    jump_to(t, x, y)
+    draw_square(t, 100 * scale, house_color)
+
+    jump_to(t, x + 10 * scale, y - 15 * scale)
+    draw_square(t, 20 * scale, &quot;yellow&quot;)
+
+    jump_to(t, x + 66 * scale, y - 15 * scale)
+    draw_square(t, 20 * scale, &quot;yellow&quot;)
+
+    jump_to(t, x + 40 * scale, y - 60 * scale)
+    draw_rectangle(t, 20 * scale, 40 * scale, &quot;orange&quot;)
+
+    jump_to(t, x - 10 * scale, y + 1 * scale)
+    draw_triangle(t, 120 * scale, &quot;red&quot;)
+
+
+
+#YOU MUST add function calls in this draw_scence function defintion
+# to create your scence (No statements outside of function definiions)
+def draw_scene(t):
+    &quot;&quot;&quot;Draw a colorful scene with various shapes&quot;&quot;&quot;
+    # Set background color
+    screen = t.getscreen()
+    screen.bgcolor(&quot;skyblue&quot;)
+    
+    jump_to(t,-400,-100) #jump to the location where I want the ground
+    draw_rectangle(t, 800, 300, &quot;yellowgreen&quot;) #create the ground for the scene
+
+    draw_house(t, -250, -45, house_color=&quot;lightgreen&quot;, scale=0.55)#draw background house
+    draw_tree(t, -340, y=-55, size=50, scale=0.45)#draw background tree
+    draw_tree(t, -120, y=-55, size=50, scale=0.45)#draw background tree
+
+    draw_house(t, 60, -100, house_color=&quot;Blue&quot;, scale=1.0) #draw the main house
+    draw_tree(t, -55, y=-100, size=50, scale=0.9) #draw foreground tree
+    draw_tree(t, 250, y=-100, size=50, scale=0.9) #draw foreground tree
+
+    jump_to(t,200,200) #jump to where I want to draw the sun
+    draw_circle(t,100,&quot;yellow&quot;) #draw the sun
+
+
+# This is the main() function that starts off the execution
+def main():
+    t, screen = setup_turtle()
+    draw_scene(t)
+    screen.mainloop()
+
+# if this script is executed, call the main() function
+# meaning when is file is run directly
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+    </section>
+    <footer>
+        <p><a href="index.html">Back to About Me</a></p>
+        <p>&copy; 2026 Nikolas Cox</p>
+    </footer>
+</body>
+</html>
